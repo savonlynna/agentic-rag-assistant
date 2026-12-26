@@ -1,0 +1,103 @@
+# Lean deployment for a company knowledge assistant: 4 containers instead of 14.
+#
+#   docker compose -f compose.lite.yml up -d --build
+#   open http://localhost:8000            (chat UI)
+#   python scripts/seed_samples.py        (optional: load the sample documents)
+#
+# Uses the Claude API for the LLM (set ANTHROPIC_API_KEY in .env). Airflow,
+# Langfuse, ClickHouse, MinIO, Ollama and the Telegram bot from the full
+# compose.yml are left out; add them back from compose.yml when needed.
+
+services:
+  api:
+    build: .
+    container_name: kb-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-anthropic}
+      - OPENSEARCH__HOST=http://opensearch:9200
+      - OPENSEARCH__INDEX_NAME=${OPENSEARCH__INDEX_NAME:-company-kb}
+      - POSTGRES_DATABASE_URL=postgresql+psycopg2://rag_user:rag_password@postgres:5432/rag_db
+      - REDIS__HOST=redis
+      - LANGFUSE__ENABLED=false
+      - TELEGRAM__ENABLED=false
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks: [kb]
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.0
+    container_name: kb-opensearch
+    environment:
+      - discovery.type=single-node
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - DISABLE_SECURITY_PLUGIN=true   # only reachable inside the compose network; see README before exposing
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+    networks: [kb]
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: kb-postgres
+    environment:
+      - POSTGRES_DB=rag_db
+      - POSTGRES_USER=rag_user
+      - POSTGRES_PASSWORD=rag_password
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag_user -d rag_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    networks: [kb]
+
+  redis:
+    image: redis:7-alpine
+    container_name: kb-redis
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks: [kb]
+
+volumes:
+  opensearch_data:
+  postgres_data:
+  redis_data:
+
+networks:
+  kb:

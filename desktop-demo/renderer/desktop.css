@@ -1,0 +1,18 @@
+/* Desktop-only additions: the settings dialog. */
+dialog#settings { border: 1px solid var(--rule); border-radius: 12px; padding: 0; width: min(560px, 92vw); color: var(--ink); }
+dialog#settings::backdrop { background: rgba(31, 42, 68, .35); }
+.settings { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.settings h2 { font: 600 20px var(--serif); }
+.settings fieldset { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px 12px; }
+.settings legend { font-weight: 600; padding: 0 4px; }
+.settings label { display: block; padding: 4px 0; }
+.settings input[type=radio] { accent-color: var(--ink); }
+.settings .hint { color: var(--slate); font-size: 13.5px; margin: 0 0 8px; }
+.keyrow { display: flex; gap: 8px; }
+.keyrow input { flex: 1; font: inherit; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px; }
+.keyrow .btn, .actions .btn { padding: 8px 14px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+#key-status { min-height: 1.4em; margin: 8px 0 0; font-size: 13.5px; }
+.about { color: var(--slate); font-size: 13px; margin: 0; }
+.about a { color: var(--ink); }
+.actions { display: flex; justify-content: flex-end; }

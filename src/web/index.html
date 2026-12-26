@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';" />
+  <title>Knowledge Assistant</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">sv</span>
+      <div>
+        <b id="company">Knowledge Assistant</b>
+        <small>Answers from your own documents, with sources</small>
+      </div>
+    </div>
+    <span class="mode" id="mode" role="status"></span>
+  </header>
+
+  <div class="layout">
+    <aside class="library" aria-label="Knowledge base">
+      <div class="lib-head">
+        <h2>Knowledge base</h2>
+        <span id="doc-count"></span>
+      </div>
+      <ul class="docs" id="docs"></ul>
+      <form class="upload" id="upload-form">
+        <label class="drop" for="file-input" id="drop">
+          <b>Add a document</b>
+          <span id="upload-hint">PDF, Markdown or TXT. Drop here or browse.</span>
+        </label>
+        <input type="file" id="file-input" accept=".pdf,.md,.markdown,.txt" hidden />
+        <label class="coll">Collection
+          <select id="collection">
+            <option value="general">General</option>
+            <option value="hr">HR</option>
+            <option value="support">Support</option>
+            <option value="product">Product</option>
+          </select>
+        </label>
+      </form>
+    </aside>
+
+    <main class="chat">
+      <div class="thread" id="thread" aria-live="polite">
+        <section class="welcome" id="welcome">
+          <h1>Ask anything that's in your documents.</h1>
+          <p>Every answer cites the passage it came from. Questions the documents can't answer get a straight "not found".</p>
+          <div class="suggest" id="suggest"></div>
+        </section>
+      </div>
+      <form class="ask" id="ask-form">
+        <textarea id="q" rows="1" placeholder="Ask about a policy, product or process" aria-label="Your question" required></textarea>
+        <button class="btn" id="ask-btn">Ask</button>
+      </form>
+    </main>
+
+    <aside class="sheet" id="sheet" aria-label="Source" hidden>
+      <div class="sheet-head">
+        <span class="sheet-ref" id="sheet-ref"></span>
+        <button class="close" id="sheet-close" aria-label="Close source">×</button>
+      </div>
+      <h3 id="sheet-title"></h3>
+      <p class="sheet-section" id="sheet-section"></p>
+      <blockquote id="sheet-text"></blockquote>
+      <p class="sheet-meta" id="sheet-meta"></p>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="backend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

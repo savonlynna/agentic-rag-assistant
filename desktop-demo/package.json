@@ -1,0 +1,40 @@
+{
+  "name": "svlynna-knowledge-assistant-demo",
+  "productName": "svlynna Knowledge Assistant Demo",
+  "version": "1.0.0",
+  "description": "Desktop demo of an agentic RAG knowledge assistant with cited answers, by svlynna.",
+  "main": "main.js",
+  "author": "svlynna",
+  "license": "MIT",
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "start": "npm run sync && electron .",
+    "dist": "npm run sync && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.svlynna.knowledge.demo",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "renderer/assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "svlynna-Knowledge-Assistant-Demo-${version}.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
