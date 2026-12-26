@@ -25,8 +25,8 @@ AI Agent Development · AI App Development · Chatbot Development · Software Ar
 | 5 | `screenshots/1-welcome.png` | Welcome screen with suggested questions |
 
 **Links**
-- Code: https://github.com/savonlynna/svlynna_agentic-rag-assistant
-- Windows demo: https://github.com/savonlynna/svlynna_agentic-rag-assistant/releases/latest
+- Code: https://github.com/savonlynna/agentic-rag-assistant
+- Windows demo: https://github.com/savonlynna/agentic-rag-assistant/releases/latest
 
 ## Case study
 
@@ -130,6 +130,6 @@ and the desktop demo are my additions, also under MIT.
 > I built a private assistant that answers from a company's own documents.
 > Every claim cites its source passage, and it says "not found" instead of
 > guessing. It runs in Docker on your servers and has an API for your helpdesk
-> or bots. Try the offline Windows demo, with no account or key needed: https://github.com/savonlynna/svlynna_agentic-rag-assistant/releases/latest
-> (code: https://github.com/savonlynna/svlynna_agentic-rag-assistant). I'd set
+> or bots. Try the offline Windows demo, with no account or key needed: https://github.com/savonlynna/agentic-rag-assistant/releases/latest
+> (code: https://github.com/savonlynna/agentic-rag-assistant). I'd set
 > it up over your documents and connect it to the tools your team uses.

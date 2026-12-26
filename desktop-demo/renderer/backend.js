@@ -219,7 +219,7 @@
             <button type="button" id="key-save" class="btn">Save key</button><button type="button" id="key-clear" class="btn ghost">Remove</button></div>
             <p id="key-status" role="status"></p>
           </fieldset>
-          <p class="about">Built by <b>svlynna</b>. Based on <a href="https://github.com/jamwithai/production-agentic-rag-course" target="_blank">production-agentic-rag-course</a> by Jam With AI (MIT). Source: <a href="https://github.com/savonlynna/svlynna_agentic-rag-assistant" target="_blank">GitHub</a></p>
+          <p class="about">Built by <b>svlynna</b>. Based on <a href="https://github.com/jamwithai/production-agentic-rag-course" target="_blank">production-agentic-rag-course</a> by Jam With AI (MIT). Source: <a href="https://github.com/savonlynna/agentic-rag-assistant" target="_blank">GitHub</a></p>
           <div class="actions"><button class="btn" value="close">Done</button></div>
         </form>`;
       document.body.append(dlg);
