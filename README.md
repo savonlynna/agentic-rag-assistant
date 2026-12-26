@@ -189,6 +189,3 @@ are still in `notebooks/`.
 
 MIT licence. Original work © 2025 Jam With AI; additions © 2026 svlynna. The
 sample documents describe a fictional company.
-
-Built by **svlynna**. Need an assistant like this over your own documents?
-[Hire me on Upwork](https://www.upwork.com/freelancers/svlynna).
