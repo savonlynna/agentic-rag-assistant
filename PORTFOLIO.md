@@ -3,13 +3,10 @@
 A portfolio build by svlynna. It is a working demo, not client work: the
 documents describe a fictional company.
 
-## Upwork portfolio entry (ready to paste)
+## Portfolio entry (ready to paste)
 
 **Project title**
 AI knowledge assistant: cited answers from your company documents
-
-**Your role**
-Solo developer: agent design, backend, web UI, deployment, desktop demo
 
 **Project description**
 I built a private assistant that answers questions from a company's own documents. Every claim cites its source passage, one click away, and unanswerable questions get "not found" instead of a guess. An agent checks the question is in scope, searches by keyword and meaning, grades the results and retries with a better query. You upload PDF or Markdown files. It runs in Docker on your servers and has an API for helpdesks and bots. Portfolio demo with a sample knowledge base.
